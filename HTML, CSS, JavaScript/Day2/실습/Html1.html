@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>html1</title>
+  </head>
+  <body>
+    <!-- 글자관련 태그 -->
+    <h1>h1태그입니다</h1>
+    <h2>h2태그입니다</h2>
+    <h3>h3태그입니다</h3>
+    <h4>h4태그입니다</h4>
+    <h5>h5태그입니다</h5>
+    <h6>h6태그입니다</h6>
+
+    <!-- 줄바꿈 태그 -->
+    <br />
+
+    <!-- 단락을 구분하는 태그 -->
+    <h3>단락을 구분하는 태그</h3>
+    <p>첫번째 단락입니다</p>
+    <p>두번째 단락입니다</p>
+
+    <!-- 줄바꿈하면서 수평선 넣는 태그 -->
+    <hr />
+
+    <!-- 문단을 나누는 태그 -->
+    <h3>문단을 나누는 태그</h3>
+    <p>
+      문단 영역을 나누는 태그로 p태그와 pre 태그가 있다. p태그는 문단영역을
+      나누는 태그지만 한개의 공백 만 표시하며, 줄바꿈 입력을 <br />
+      별도의 태그 로 지정해 주어야 &nbsp;&nbsp;&nbsp; 한다
+    </p>
+    <pre>
+        pre 태그는 여러칸 띄우기     혹은 줄바꿈을 포함하여 입력한
+        내용 그대로 표현하는 태그이다. 
+     </pre
+    >
+
+    <h3>a(anchor)태그를 이용한 하이퍼링크 테스트</h3>
+    <ul>
+      <li><a href="https://www.naver.com" target="_self">네이버</a></li>
+      <!-- target = "_self" 사용시 원래 있던 창에 염. 원래거 없어지고 -->
+      <li><a href="https://www.naver.com" target="_blank">네이버</a></li>
+      <!-- target = "_blank" 사용시 새로운 창 열어서 링크 염 -->
+      <li><a href=""></a></li>
+    </ul>
+
+    <h3 id="menu">한페이지 내에서 점프하는 앵커만들기</h3>
+    <ul>
+      <li><a href="#content1">본문내용1</a></li>
+      <li><a href="#content2">본문내용2</a></li>
+      <li><a href="#content3">본문내용3</a></li>
+    </ul>
+    <h4 id="content1">본문내용1</h4>
+    <p>
+      동해 물과 백두산이 마르고 닳도록<br />
+      하느님이 보우하사 우리나라 만세<br />
+      무궁화 삼천리 화려강산<br />
+      대한 사람 대한으로 길이 보전하세
+    </p>
+
+    <br />
+    <a href="#menu">메뉴로 돌아가기</a>
+    <br />
+
+    <h4 id="content2">본문내용2</h4>
+    <p>
+      남산 위에 저 소나무 철갑을 두른 듯<br />
+      바람서리 불변함은 우리 기상일세<br />
+      무궁화 삼천리 화려강산<br />
+      대한 사람 대한으로 길이 보전하세
+    </p>
+
+    <br />
+    <a href="#menu">메뉴로 돌아가기</a>
+    <br />
+
+    <h4 id="content3">본문내용3</h4>
+    <p>
+      가을 하늘 공활한데 높고 구름 없이<br />
+      밝은 달은 우리 가슴 일편단심일세<br />
+      무궁화 삼천리 화려강산<br />
+      대한 사람 대한으로 길이 보전하세
+    </p>
+
+    <br />
+    <a href="#menu">메뉴로 돌아가기</a>
+    <li><a href="#">전체</a></li>
+    <br />
+
+    <strong> 글자를 굵게 표시하는 태그 </strong>
+    <!--스크린 리더와 같이 시각장애인에게 필요한 기능이 
+                                                있어서 같은 굵은 표시라고 해도 strong 태그로 감싸져 
+                                                있으면 억양을 쎄게 읽어준다 -->
+    <br />
+    <b>글자를 굵게 표시하는 태그</b>
+    <br />
+    <em> 글자를 기울이는 태그 </em>
+    <br />
+    <mark>형광펜 효과를 나타내는 태그</mark>
+    <br />
+    <u>글자에 밑줄을 긋는 태그</u>
+    <br />
+    <small>글자를 작게 표시하는 태그</small>
+    <br />
+
+    <img src="Image/Desert.jpg" alt="사진없음" width="200" /><br />
+    <img
+      src="/Users/jooho/Desktop/KB/Day2/실습/Image/Penguins.jpg"
+      alt="사진없음"
+      width="300"
+    />
+    <div>div태그 - block 형식</div>
+    <div>div태그 - block 형식</div>
+    <div>div태그 - block 형식</div>
+    <div>div태그 - block 형식</div>
+    <div>div태그 - block 형식</div>
+    
+  </body>
+</html>

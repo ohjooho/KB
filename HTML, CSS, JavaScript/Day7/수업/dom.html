@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        window.onload = function() {
+            let btn = document.body.querySelector("button");
+            btn.onclick = function() {
+                let a = Number(document.getElementById("n1").value);
+                let b = Number(document.getElementById("n2").value);
+                let area = a*b;
+                alert(area);
+            }
+        }
+
+        // 인라인 방식. 이방법으로 하려면 button태그 뒤에 onclick="area() 넣어줌.
+        // function area() {
+        //     let a = document.getElementById("n1").value;
+        //     let b = document.getElementById("n2").value;
+        //     let area = a*b;
+        //     alert(area);
+        // }
+    </script>
+</head>
+<body>
+    가로값 : <input type="text" id="n1"><br>
+    세로값 : <input type="text" id="n2"><br>
+    <button>사각형의 면적 구하기</button>
+</body>
+</html>

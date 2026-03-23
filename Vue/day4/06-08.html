@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .btnColor {
+            background-color: aqua;
+            color: black;
+        }
+        .btnAlign {
+            text-align: center;
+            width: 120px;
+        }
+        .btnBorder {
+            border: khaki dashed 1px;
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <input type="checkbox" v-model="btnColor">color<br>
+        <input type="checkbox" v-model="btnAlign">align, size<br>
+        <input type="checkbox" v-model="btnBorder">border<br>
+        <button :class="{btnColor, btnAlign, btnBorder}">button</button>
+    </div>
+
+    <script src="https://unpkg.com/vue"></script>
+    <script>
+        let vm = Vue.createApp({
+            name: "App",
+            data() {
+                return {
+                    btnColor: false,
+                    btnAlign: false,
+                    btnBorder: false,
+                };
+            },
+        }).mount("#app")
+    </script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="app">
+      <h1>애스턴마틴 밴티지 v12 보유자</h1> <!-- 그래서 얘는 안바뀜 !-->
+      <h2>{{message}}</h2> <!--데이터라는 함수 안에 리턴받은 값만 바뀌는지 안바뀌는지 확인 -->
+    </div>
+    <script src="https://unpkg.com/vue"></script>
+    <script>
+      let model = { message: 'Hello Vue3!' };
+      let vm = Vue.createApp({
+        name: 'App',
+        data() {
+          return model;
+        },
+      }).mount('#app');
+    </script>
+  </body>
+</html>

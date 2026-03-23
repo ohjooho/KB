@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        window.onload = function() {
+            const myInput = document.getElementById("name");
+            const myButton = document.getElementById("btn");
+            
+            myButton.onclick = function() {
+                let message = myInput.value;
+                alert(message);
+            }
+        }
+
+    </script>
+</head>
+<body>
+    <form>
+        <label for="name">이름:</label>
+        <input id="name" name = "name" type="text" size="30" />
+        <input type="button" id="btn" value="전송" />
+    </form>
+    <script>
+        
+    </script>
+</body>
+</html>

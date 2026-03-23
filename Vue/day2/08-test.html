@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="app">
+        <input v-model="todoItem.todo", placeholder="일정 입력">
+        <input v-model="todoItem.desc", placeholder="설명">
+        
+        <br>
+
+        <button @click="addDirect">그대로 추가</button>
+        <button @click="addSpread">전개연산자로 추가</button>
+
+        <br>
+
+        <h3>할 일 목록</h3>
+        <ul>
+            <li v-for="(t, i) in todos" :key="i">{{t.todo}} - {{t.desc}}</li>
+                
+        </ul>
+    </div>
+
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+    <script>
+        Vue.createApp({
+            name: "App", //root component의 이름
+            data() {
+                return {
+                    todoItem : {
+                        todo : "",
+                        desc : "",
+                    },
+                    todos : []
+                }
+            },
+            methods : {
+                addDirect(){
+                    this.todos.push(this.todoItem)
+                },
+                addSpread(){
+                    this.todos.push({...this.todoItem})
+                }
+            }
+        }).mount("#app")
+    </script>
+</body>
+</html>

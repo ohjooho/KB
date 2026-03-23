@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>login page</h1>
+    <form>
+        search : <input type="text" name="search">
+        <button>search</button>
+    </form>
+    <form method="post">
+        <!-- 폼태그 안에 메소드를 지정하지 않으면 디폴트는 get방식으로 요청 (method="get") -->
+        <!-- 아이디, 패스워드는 주소에 노출되면 안됨. 주소부분은 브라우저 사용자는 다 볼 수 있기 때문-->
+        <!-- 브라우저가 Http를 만들 때 바디에 안넣고, 주소와 함께 헤드에 넣어서 노출됨 -->
+        <!-- 아이디, 패스워드처럼 보안에 민감한 데이터는 Http의 헤더로 전달되어 노출되면 안됨 -->
+        <!-- http로 만들어서 전달할 때 노출되지 않도록 바디에 반드시 넣어서 서버로 전달 (method="post") -->
+        <!-- Post로 반드시 보내야 하는 경우
+         1. 보안에 민감한 경우 (주소에 붙으면 노출되서 위험함)
+         2. 너무 큰 데이터 (주소에 못붙음)
+         3. 파일 첨부 (주소에 못붙음)
+        -->
+        <!--
+            요청줄 : method, 주소+get인 경우 데이터, Http버전
+            header : 클라이언트 정보(browser, os, ip, port etc), 요청 데이터 타입 (html 등)
+            엔터 : 빈줄
+            body : post인 경우 데이터 
+        -->
+        <!-- 
+            응답줄(상태줄) : http버전(1.1), 상태값(200, 404, 500 등), 상태값에 대한 텍스트
+            header : 응답 데이터 정보(크기, 타입 등), 서버 정보
+            엔터 : 빈줄
+            body : 응답 데이터 (html, css, js, img 등)  
+        -->
+        id : <input type="text" name="userid"> <br>
+        pw : <input type="text" name="userPw"> <br>
+        <button>login</button>
+    </form>
+</body>
+</html>

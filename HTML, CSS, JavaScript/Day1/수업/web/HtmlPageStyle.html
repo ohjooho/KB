@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- 1. 내부 스타일 방식 (Internal CSS)
+    HTML 문서 내부 <head> 태그 안에 <style> 태그를 작성하여 CSS를 적용하는 방식이다.
+    기본 문법:
+    <style>
+     선택자 {
+        속성: 값;
+    }
+    </style>
+    특징:
+    - 해당 HTML 파일에만 적용된다.
+    - 별도의 CSS 파일이 필요 없다.
+    - 간단한 테스트, 실습, 소규모 페이지에 적합하다.
+    - 프로젝트 규모가 커지면 유지보수가 어려워진다. -->
+    <Style>
+        h1 {
+            color : red;
+            background : blue;
+        }
+        /* 스타일을 두 번 적용하면 나중에 적용한 스타일이 우선적으로 적용된다. (우선순위)
+        그래서 h1, h2별로 다르게 적용하고 싶으면, 그냥 두개를 따로 스타일 지정해주면 된다. */
+    </Style>
+
+</head>
+<body>
+    <h1>hello world</h1>
+</body>
+</html>
+
+
+<!-- command + / : 주석처리 단축키-->

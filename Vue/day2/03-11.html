@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="app">
+        잔고 : <Input v-model="balance">
+        <img v-if="balance<0" src="https://contactsvc.bmaster.kro.kr/img/error.png" title="돈 열심히 버세요" style="width:15px; height:15px; vertical-align: middle;">
+        <br> 
+        회원님의 등급 :
+        <span v-if="balance>1000000">Gold</span>
+        <span v-else-if="balance>500000">Silver</span>
+        <span v-else-if="balance>200000">Bronze</span>
+        <span v-else-if="balance>=0">Basic</span>
+        <span v-else-if="balance<0">마이너스는 좀...</span>
+
+    </div>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script>
+        let vm = Vue.createApp({
+            data() {
+                return {balance: 0};
+            }
+        }).mount("#app")
+    </script>
+</body>
+</html>

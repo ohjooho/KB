@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 960px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
+        #menu {
+            width: 260px;
+            float: left;
+            background-color: skyblue;
+        }
+
+        #section {
+            width: 700px;
+            float: right;
+            background-color: lightgray;
+            padding: 20px;
+            border-bottom: 3px solid lightgray;
+        }
+
+        li {
+            list-style-type: none;
+            padding: 10px;
+            border-bottom: 1px solid lightblue;
+        }
+        
+        /* 반응형 */
+        @media screen and (max-width: 767px) {
+            body {
+                width: auto;
+            }
+
+            #menu {
+                width: auto;
+                float: none;
+            }
+
+            #section {
+                width: auto;
+                float: none;
+            }
+        }
+        
+    </style>
+</head>
+<body>
+    <!-- div>nav.menu>ul>li*4>a -->
+    <!-- Div개빠르게 만드는 방법 -->
+    <!-- https://docs.emmet.io/cheat-sheet -->
+
+    
+    <div id="menu">
+        <ul>
+            <li>menu a</li>
+            <li>menu b</li>
+            <li>menu c</li>
+        </ul>
+    </div>
+
+    <div id="section">
+        <h1>contents area</h1>
+        <p>decrease the screen size</p>
+        <p>From desktop env, menu is on left and from mobile, menu comes up</p>
+    </div>
+</body>
+</html>

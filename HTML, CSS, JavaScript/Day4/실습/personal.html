@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+        .games {
+            background-color:rgb(34, 34, 36);
+            color: white
+            
+        }
+        ul {
+            display: flex;
+            list-style-type: none;
+            padding: 10px;
+        }
+        li {
+            flex: 1;
+        }
+
+        li:nth-child(3) {
+            flex: 2;
+        }
+        li:nth-child(4) {
+            flex: 1.2;
+        }
+        li:nth-child(5) {
+            flex: 1.2;
+        }
+        li:nth-child(6) {
+            flex: 1.2;
+        }
+        li a:hover {
+            color: white;
+        }
+        a {
+            text-decoration: none;
+            color: lightslategray;
+            cursor: pointer;
+        }
+        .main {
+            display: flex;
+            background-color: rgb(48, 55, 78);
+            flex-direction: column;
+            align-items: center;
+        }
+        .main table {
+            padding: 0;
+            background-color: white;
+            border: 20px solid rgb(48, 55, 78);
+            width: 95%;
+            margin-left: 8px;
+            margin-right: auto;
+
+        }
+        .search td {
+            width: 100%;
+        }
+        .search th {
+            padding: 0 20px;
+        }
+        .search th {
+            color: rgb(58, 58, 228);
+        }
+        .searchbox {
+            width: 100%;
+            height: 40px;
+            box-sizing: border-box;
+        }
+        input {
+            border-style: none;
+            padding: 0 0 0 10px;
+        }
+        input::placeholder {
+            font-size: 16px;
+        }
+
+
+    </style>
+</head>
+<body>
+    <div class="games">
+        <ul>
+            <li>&nbsp&nbsp&nbsp<a href="#">OP.GG</a></li>
+            <li><a href="#">Stats</a></li>
+            <li><a href="#">League of Legends</a></li>
+            <li><a href="#">Desktop</a></li>
+            <li><a href="#">Discord</a></li>
+            <li><a href="#">Sign in</a></li>
+        </ul>
+    </div>
+    <div class="main">
+        <input type="image" src="https://meta-static.op.gg/logo/image/5965604262463f153a3d7e4465819874.png?image=q_auto:good,f_webp,w_auto,h_448&v=1772770973" width="300px">
+        <table class="search">
+            <tr>
+                <th>KR</th>
+                <td><input type="search" class="searchbox" placeholder="Game name+ #KR1"></td>
+                <th>.GG</th>
+            </tr>
+        </table>
+
+    </div>
+
+
+</body>
+</html>

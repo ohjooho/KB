@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <head>
+    <script>
+        const date = new Date();
+        const time = date.getHours();
+
+        if (time <=5) {
+            alert("잠을 자렴...");
+        }
+        else if (time <7) {
+            alert("준비");
+        }
+        else if (time <9) {
+            alert("출근");
+        }
+        else if (time <12) {
+            alert("빈둥빈둥");
+        }
+        else if (time <14) {
+            alert("식사");
+        }
+        else if (time >=14) {
+            alert("여러가지 업무를 수행합니다");
+        }
+    </script>
+</body>
+</html>

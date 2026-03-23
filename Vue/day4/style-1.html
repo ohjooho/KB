@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .buttonColor {
+            background-color: aqua;
+            color: black;
+        }
+
+        .buttonLayout {
+            text-align: center;
+            width: 120px;
+        }
+
+        .staticBorder {
+            border: khaki dashed 1px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app">
+        <input type="checkbox" v-model="isMyLayout"/>
+        레이아웃 적용 여부<br />
+        <button class="staticBorder" :class="[myColor, isMyLayout ? myLayout : '']">버튼</button>
+        <!-- 이중따옴표가 밖에 있으면 안에는 다른 따옴표 써줘야함 -->
+        <!-- isMyLayout이 true면 myLayout을 적용, false면 아무것도 안적용 -->
+    </div>
+    <script src="https://unpkg.com/vue"></script>
+    <script>
+        let vm = Vue.createApp( {
+            name: 'App',
+            data () {
+                return {
+                    //css를 변경하고 싶으면 속성명으로 지정
+                    myColor: 'buttonColor',
+                    myLayout: 'buttonLayout',
+                    isMyLayout: false,
+                };
+            },
+        } ).mount( '#app' );
+    </script>
+</body>
+
+</html>

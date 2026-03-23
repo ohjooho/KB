@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="app">
+        예금액 : <Input type="text" v-model="amount"></Input>
+        <img v-if = "amount<0" src="https://contactsvc.bmaster.kro.kr/img/error.png" 
+        title="음수값은 허용된 값이 아닙니다" style="width:15px; height:15px; vertical-align: middle;"> 
+        <!-- Img tag에서 title은 이미지에 마우스 커서 올렸을 때 나오는 문구 -->
+    </div>
+
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script>
+        let vm = Vue.createApp({
+            data() {
+                return {amount : ""};
+            }
+        }).mount("#app")
+    </script>
+</body>
+</html>

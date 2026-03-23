@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="app">
+        1보다 큰 수: <input type="text" v-model.number="num">
+        <br>
+        1부터 입력한 값까지의 합: <span>{{sum()}}</span><br>
+        1부터 입력한 값까지의 합: <span>{{sum()}}</span><br>
+        1부터 입력한 값까지의 합: <span>{{sum()}}</span><br>
+    </div>
+    <script src="https://unpkg.com/vue"></script>
+    <script>
+        let vm = Vue.createApp({
+            name: "App",
+            data() {
+                return {num:0};
+            },
+            methods: {
+                sum() {
+                    console.log("## num:" + this.num);
+                    let n = parseInt(this.num);
+                    if(Number.isNaN(n)) {
+                        return 0;
+                    } else {
+                        return ((n)*(n+1))/2;
+                    }
+                },
+            },
+        }).mount("#app")
+
+        /*
+        - Computed와 Methods의 차이
+        ** 두개의 가장 큰 차이점은 캐싱(caching)에 있음
+        1. 먼저 computed는 Sum이라는 결과를 한번 계산하면 첫번째 span에서 호출한 {{sum}}그 계산을 메모리에 저장(캐싱)해둠
+        그래서 뒤의 span에서 똑같이 sum을 호출했을 때 Vue는 또 다시 계산을 하는것이 아니라 메모리에 저장(캐싱)해둔 값을 꺼내와서 사용
+        그러므로 결국 계산과정은 1번만 돌았고, 결과 호출은 3번이 일어남. 코드를 보면 sum()이라는 함수가 한번 호출될때마다 콘솔을 띄우라고 정의했는데
+        실제로 코드 브라우저에서 돌리면 콘솔은 숫자 바뀔때마다 한번씩 뜸. 즉, sum이라는 함수는 Sum이 3번 호출되었음에도 불구하고 한번밖에 안돌아간것.
+
+        2. Methods는 computed와 다르게 캐싱을 하지 않음. 그래서 sum이 호출될때마다 그냥 노가다로 sum이라는 함수를 계속 호출함. 그래서 3번 호출됐으므로
+        {{sum()}} 콘솔이 3번 올라오는거임.
+
+        ** 그래서 화면에 한번 계산한 결과값을 여러번 보여주어야 할때에는 computed가 무조건 유리 (불필요한 계산을 건너뛸 수 있으므로)
+
+        왜 그러면 computed에서는 sum으로 호출하고, methods에서는 sum()으로 호출하느냐
+        computed의 본질은 Data에 있는 변수와 똑같은 "값". Vue는 computed안에 정의된 함수를 실행한 뒤, 그 결과값을 sum이라는 이름의 변수에 저장함. 그래서
+        호출할 때 변수 형태인 sum으로 호출하는것. methods는 본질이 동작을 수행하는 일반적인 "자바스크립트 함수". 결과를 미리 저장해두지 않으므로 누군가
+        실행하라고 호출 명령을 내려야만 움직임. 그래서 호출할 때 변수 방식이 아니라 함수 방식인 sum()으로 호출하는 것.
+        */
+
+    </script>
+</body>
+</html>

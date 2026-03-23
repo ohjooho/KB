@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        const date = new Date;
+        let month = date.getMonth();
+        console.log(date);
+        console.log(month);
+        let winterArray = [11, 0, 1];
+        let springArray = [2, 3, 4];
+        let summerArray = [5, 6, 7];
+        let fallArray = [8, 9, 10]; 
+        
+        if (winterArray.includes(month)) {
+            alert("겨울입니다");
+        }
+        else if (springArray.includes(month)) {
+            alert("봄입니다");
+        }
+        else if (summerArray.includes(month)){
+            alert("여름입니다")
+        }
+        else if (fallArray.includes(month)){
+            alert("가을입니다")
+        }
+    </script>
+</body>
+</html>

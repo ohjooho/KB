@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>연락처 목록 - 모던 스타일</title>
+    <style>
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+            background-color: #f8f9fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        #app {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            width: 90%;
+            max-width: 800px;
+        }
+
+        h2 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse; /* 테두리 합치기 */
+            overflow: hidden;
+            border-radius: 8px;
+        }
+
+        th {
+            background-color: #42b983; /* Vue 공식 테마색 계열 */
+            color: white;
+            font-weight: 600;
+            padding: 15px;
+            text-align: center;
+        }
+
+        td {
+            padding: 14px 15px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+            color: #555;
+            font-size: 0.95rem;
+        }
+
+        /* 마지막 줄 테두리 제거 */
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* 마우스 호버 효과 */
+        tbody tr:hover {
+            background-color: #f1fdf7;
+            transition: background-color 0.2s ease;
+            cursor: pointer;
+        }
+
+        /* 번호 열 강조 */
+        td:first-child {
+            font-weight: bold;
+            color: #42b983;
+            width: 80px;
+        }
+
+        /* 반응형 대응 */
+        @media (max-width: 600px) {
+            #app {
+                padding: 1rem;
+            }
+            td, th {
+                padding: 10px;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <h2>멤버 연락처 목록</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>NO</th>
+                    <th>이름</th>
+                    <th>전화번호</th>
+                </tr>
+            </thead>
+            <tbody id="contacts">
+                <tr v-for="(contact, index) in contacts" :key="contact.no">
+                    <td>{{ index + 1 }}</td>
+                    <td>{{ contact.name }}</td>
+                    <td>{{ contact.tel }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script>
+        let vm = Vue.createApp({
+            data() {
+                return {
+                    contacts: [
+                        { no: 1011, name: "RM", tel: "010-3456-8299" },
+                        { no: 1012, name: "정국", tel: "010-3456-8298" },
+                        { no: 1013, name: "제이홉", tel: "010-3456-8297" },
+                        { no: 1014, name: "슈가", tel: "010-3456-8296" },
+                    ],
+                };
+            }
+        }).mount("#app")
+    </script>
+</body>
+</html>

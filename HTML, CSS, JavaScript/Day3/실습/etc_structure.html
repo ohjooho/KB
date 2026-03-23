@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>structure</title>
+    <style>
+        body {
+            margin: 0;
+            justify-content: center;
+        }
+        li {
+            list-style: none;
+            float: left;
+            width: 50px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        li:first-child{border-radius: 10px 0 0 10px;}
+        li:last-child{border-radius: 0 10px 10px 0;}
+        li:nth-child(2n){background-color: red;}
+        li:nth-child(2n-1){background-color: brown;}
+    </style>
+</head>
+<body>
+    <ul>
+        <li>first</li>
+        <li>second</li>
+        <li>third</li>
+        <li>fourth</li>
+        <li>fifth</li>  
+        <li>sixth</li>
+        <li>seventh</li>
+    </ul>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>html5 basic</title>
+    <script src="OuterJavaScript.js"></script>
+</head>
+<body>
+    <h1>hello world</h1>
+</body>
+</html>
+
+
+<!-- 외부 JavaScript 파일 연결
+         src : 실행할 JS 파일 경로 (같은 폴더 기준)
+         HTML 파싱 중 즉시 로드 및 실행됨 
+    <script src="OuterJavaScript.js"></script>
+    -->
+
+
+<!--
+1. <script> 태그
+
+JavaScript 코드를 HTML 문서에 포함시키는 태그.
+실무에서는 유지보수와 구조 분리를 위해 외부 파일 연결 방식을 사용한다.
+
+기본 문법:
+<script src="파일경로"></script>
+
+
+
+2. script 실행 시점 (기본 동작)
+
+HTML 파싱 도중 <script>를 만나면:
+
+1) JS 파일을 다운로드하고
+2) 다운로드 완료 후 즉시 실행하며
+3) 실행이 끝날 때까지 HTML 파싱을 중단한다.
+
+즉, 다운로드 + 실행 모두 HTML 파싱을 블로킹한다.
+이로 인해 렌더링 성능에 영향을 줄 수 있다.
+결국에는 최적화 문제와 직결. 아우터에서 정의해주는것이 아니라, 필요할떄마다 정의하면
+코드 길이도 길어지고, 동작하는데 시간도 오래걸릴 수 있음. -->
+<!-- alert()는 브라우저의 경고(알림) 대화상자를 출력하는 함수
+문자열은 작은따옴표('') 또는 큰따옴표("")로 감싸야 한다 -->

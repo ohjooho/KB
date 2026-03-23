@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        // document.getElementById("App")
+        // 함수가 아닌 경우 dom tree에 있는 요소를 가지고 와서 처리하는 부분이 head에 있으면
+        // 아직 dom tree가 만들어지지 않았으므로 인식못함
+        // --> script를 Body안에 넣어주자
+    </script>
+</head>
+<body>
+    <!-- 하나의 컴포넌트는 Mvvm방식으로 코드 M,V,VM-->
+    <!-- view : 보여지는 부분, html 태그 부분, User interface, 보통 Div태그를 많이 씀 -->
+    <!-- 모델에 있는 데이터를
+      1. html태그 사이에 넣을 수도 있고
+      2. html태그 안의 속성의 값으로도 넣을 수 있음
+      어디에 출력할지 Vue에 지시하자 (지시자, directive) 
+    -->
+    <div id="App">
+        <h1>고정된 화면의 제목(바뀌지 않는 부분, 그대로 view에 넣어버림)</h1>
+        <!-- directive / 모델의 데이터를 텍스트 형식으로 받아오고 싶으면, 다른 방법으로 {{message}}도 가능 -->
+        <h2 v-text="message"></h2> 
+        <!-- directive / 모델의 데이터를 Html태그 형식으로 받아오고싶으면 -->
+        <h2 v-html="message2"></h2>
+    </div>
+    <!-- 브라우저에 없는 Js기능(라이브러리)를 쓰고 싶으면 외부에 있는 파일을 연결 -->
+    <script src="out.js"></script>
+    <!-- Vue쓰기 전에 관련 라이브러리 가져오는 것, 꼭 내 local pc에 있어야 하는건 아님, 인터넷에서 가져오기 가능 -->
+    <!-- 외부에 연결할 Js가 인터넷 주소와 연결하는 경우 content delivery network (CDN) -->
+    <script src="https://unpkg.com/vue"></script>
+    <script>
+        // Model(or data)은 변경된 것을 체크할 데이터를 표현하는 부분
+        // 객체리터럴{속성명1(키1): 값1, 속성명2(키2): 값2, ...} 형식으로 쓰자 (object literal)
+        let model = { //변수명 바뀌어도 무방함
+            message : "Hello Vue3", // 초기값, 바뀔 수 있음,
+            message2 : '<span style="background: lime; color: red;">나는 훌륭한 Vue개발자!</span>',
+            name : "오주호",
+            age : 27,
+            hobby : ["wine", "photograph", "coding"], // list
+            coffee : true,
+            travel : {국내 : "대구", 해외 : "일본"} // 객체 리터럴
+        };
+
+        // 선정된 모델 데이터의 변화를 체크하여 처리하고 싶은 부분을 vm(view model)부분에 넣어줌
+        // 브라우저에는 Vue라는게 무엇인지에 대한 정보가 없음
+        // data()함수는 model로 return한 것만 가상 dom에서 변화가 되었는지 체크한다
+        // Data가 변화된 경우 어떤 view부분을 바꾸어 출력해야되는지 연결 필요
+        // mount는 데이터가 변화되었을 때 출력하는 부분과 연결하는 부분
+        // 해당출력용 div의 id와 연결 (다른 방법도 있는지?)
+        Vue.createApp({
+            name : "App", // 얘가 root component의 이름이 됨
+            data() {
+                return model; // return 받은 대상을 변화 감시 대상으로 본다 (체크만 함, 아직 바꾸지는 않음)
+            }
+        }).mount("#App"); // 이걸 안쓰면 체크만 하고 바꾸진 않으니까 Mount함수 사용해서 바꾸는 기능까지, 괄호 안은 div의 Id (#id)
+        hi();
+    </script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #top {
+            background-color: lightgreen;
+            height : 150px;  
+        }
+        #top2 {
+            width: 200px;
+            height: 150px;
+            background-color: black;
+            color: yellow;
+            border-radius: 50% 10%;
+            position: fixed;
+            top: 15px;
+            right: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        ul{
+            display: flex;
+            justify-content: center;
+            overflow: hidden;
+        }
+        li {
+            float: left;
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100px; height: 50px;
+            margin-top : 20px;
+            border-radius: 100px;
+        }
+        li:nth-child(2n){
+            background-color: orange;
+        }
+        li:nth-child(2n+1){
+            background-color: yellow;
+        }
+        li a {
+            color: red;
+        }
+        #center {
+            background-color: lightblue;
+            padding: 30px;
+            color: blue;
+        }
+    </style>
+</head>
+<body>
+    <div id="total">
+        <div id="top">
+            <ul>
+                <li><a href="page4.html">회원가입</a></li>
+                <li><a href="page5.html">제품정보</a></li>
+                <li><a href="page6.html">게시판</a></li>
+                <li><a href="page7.html">장바구니</a></li>
+            </ul>
+        </div>
+        <div id="top2">고정된 화면 보이는 부분</div>
+        <div id="center">
+            <table border="1">
+                <tr>
+                    <th>1</th>
+                    <th>포테이토</th>
+                    <th>후라이드 포테이토</th>
+                    <th>1000원</th>
+                    <th><input type="image" src="https://i.namu.wiki/i/fFkDY65WFfapNpAB8Np7V7kVd3rWE_cAgEZMGS2vdPJGJAfM463_PzmVHD_TJbg8_XGoCPrAmL84JrqjfTSIyA.svg" width="300" height="200" alt="성조기"></th>
+                </tr>
+                <tr>
+                    <th>1</th>
+                    <th>포테이토</th>
+                    <th>후라이드 포테이토</th>
+                    <th>1000원</th>
+                    <th><input type="image" src="https://i.namu.wiki/i/fFkDY65WFfapNpAB8Np7V7kVd3rWE_cAgEZMGS2vdPJGJAfM463_PzmVHD_TJbg8_XGoCPrAmL84JrqjfTSIyA.svg" width="300" height="200" alt="성조기"></th>
+                </tr>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
